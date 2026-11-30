@@ -1,4 +1,4 @@
-// Gera public/og-image.png (1200 × 630) para Open Graph e Twitter Card, seguindo docs/design-system.md.
+// Gera public/og-image.jpg (1200 × 630) para Open Graph e Twitter Card, seguindo docs/design-system.md.
 // Uso: node scripts/build-og-image.mjs
 import { chromium } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
@@ -29,10 +29,12 @@ h1 span{color:#0073b9}
 <div class="panel"><img src="${await file('public/brand/terceirizacao.png')}" alt=""><span class="since">TERCEIRIZAÇÃO DE LIMPEZA</span></div>
 </body></html>`;
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+// Chrome instalado quando existir; senão, o Chromium do Playwright.
+const browser = await chromium.launch({ channel: 'chrome', headless: true }).catch(() => chromium.launch({ headless: true }));
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: 'public/og-image.png' });
+  // JPEG: o WhatsApp descarta prévias acima de ~300 KB; o PNG ficava no limite.
+  await page.screenshot({ path: 'public/og-image.jpg', type: 'jpeg', quality: 88 });
 } finally { await browser.close(); }

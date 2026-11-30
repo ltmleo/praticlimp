@@ -80,7 +80,7 @@ para texto grande e elementos funcionais.
 | [pratic-limp-horizontal.svg](../public/brand/pratic-limp-horizontal.svg) | Espaços horizontais e compactos; usada no mobile |
 | [pratic-limp-gota.svg](../public/brand/pratic-limp-gota.svg) | Símbolo auxiliar, nunca substituto único da identificação em uma peça de primeiro contato |
 | [terceirizacao.png](../public/brand/terceirizacao.png) | Imagem principal do hero; o site serve as versões `terceirizacao.webp` e `terceirizacao-320.webp` |
-| [og-image.png](../public/og-image.png) | Prévia de compartilhamento 1200 × 630, gerada por `scripts/build-og-image.mjs` |
+| [og-image.jpg](../public/og-image.jpg) | Prévia de compartilhamento 1200 × 630 (JPEG abaixo de 300 KB, limite do WhatsApp), gerada por `scripts/build-og-image.mjs` |
 | [sobre.png](../public/brand/sobre.png) | Ativo disponível; avaliar adequação e resolução antes de aplicar |
 
 Use SVG para a marca sempre que o formato permitir. Não redesenhe, distorça,
