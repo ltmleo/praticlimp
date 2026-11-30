@@ -52,6 +52,9 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: /praticlimp/
+          # Enquanto o domínio só redireciona para o github.io, as URLs absolutas
+          # (og:image, canonical) precisam apontar para cá. Ver docs/plano-dominio.md.
+          VITE_SITE_URL: https://ltmleo.github.io/praticlimp/
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
