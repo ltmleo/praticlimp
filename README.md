@@ -37,7 +37,7 @@ SEO e desempenho (relatórios em `docs/analises/`): o pré-render injeta JSON-LD
 
 O formulário prepara uma mensagem no navegador e abre o WhatsApp para confirmação. Sem banco de dados, envio automático ou armazenamento local. O Google Analytics 4 está ativo com a propriedade `G-HTV2EWQWDX`; Meta Pixel e Hotjar não estão instalados. Sem JavaScript, links de telefone/WhatsApp continuam disponíveis e o botão do formulário permanece desabilitado.
 
-O workflow `.github/workflows/deploy-pages.yml` compila e publica `dist/` no GitHub Pages em cada push para `main`. Enquanto o domínio não aponta para o Pages, ele define `VITE_BASE_PATH=/praticlimp/` e `VITE_SITE_URL=https://ltmleo.github.io/praticlimp/`, compatíveis com `https://ltmleo.github.io/praticlimp/`.
+O workflow `.github/workflows/deploy-pages.yml` compila e publica `dist/` no GitHub Pages em cada push para `main`. Ele define `VITE_BASE_PATH=/`, para servir o site na raiz de `https://www.praticlimp.com.br/` (o padrão de `VITE_SITE_URL`). Durante a homologação, antes do domínio, usava `/praticlimp/` e `VITE_SITE_URL=https://ltmleo.github.io/praticlimp/`.
 
 A ativação do domínio `www.praticlimp.com.br` (DNS, configuração do Pages, ordem de corte e reversão) está em [`docs/plano-dominio.md`](docs/plano-dominio.md).
 
