@@ -82,3 +82,13 @@ describe('home', () => {
     expect(Array.from(items, item => item.querySelector('.faq-number')?.textContent)).toEqual(['01','02','03','04','05','06','07','08','09','10']);
   });
 });
+
+describe('página não encontrada', () => {
+  it('orienta o visitante para a página inicial e o WhatsApp, sem o menu de âncoras', () => {
+    const { container } = render(<App page="notFound" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Este endereço não existe mais.');
+    expect(screen.getByRole('link', { name: /Ir para a página inicial/ })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /Conversar pelo WhatsApp/ }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/5519974163336/);
+    expect(container.querySelector('a[href^="#"]')).toBeNull();
+  });
+});
